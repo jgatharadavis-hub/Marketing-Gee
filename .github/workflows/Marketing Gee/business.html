@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Businesses | MarketPro</title>
+
+    <div class="business-grid" id="businessGrid"></div>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+async function loadBusinesses() {
+  const response = await fetch("http://localhost:5000/api/business/approved");
+  const businesses = await response.json();
+
+  const grid = document.getElementById("businessGrid");
+  grid.innerHTML = "";
+
+  businesses.forEach(business => {
+    const card = document.createElement("div");
+    card.classList.add("business-card");
+
+    card.innerHTML = `
+      <img src="http://localhost:5000/uploads/${business.images[0]}" />
+      <h3>${business.businessName}</h3>
+      <p>${business.description}</p>
+    `;
+
+    grid.appendChild(card);
+  });
+}
+
+loadBusinesses();
+</script>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        background: #0f172a;
+        color: #e5e7eb;
+      }
+
+      /* Navbar */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 40px;
+        background: #020617;
+        color: white;
+        border-bottom: 1px solid #1e293b;
+      }
+
+      .logo {
+        font-weight: 600;
+        font-size: 18px;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+      }
+
+      .nav-links a {
+        color: #e5e7eb;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #22c55e;
+      }
+
+      /* Header */
+      .page-header {
+        padding: 60px;
+        text-align: center;
+        background: linear-gradient(135deg, #2563eb, #22c55e);
+        color: white;
+      }
+
+      .business-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 40px;
+      }
+
+      .business-card {
+        background: #1e293b;
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .business-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+      }
+
+      .business-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .business-card h3 {
+        margin: 15px;
+        color: white;
+      }
+
+      .business-card p {
+        margin: 0 15px 15px 15px;
+        color: #cbd5e1;
+        font-size: 14px;
+      }
+    </style>
